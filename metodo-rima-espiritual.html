@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método da Rima Espiritual</title>
+<meta name="description" content="Um método para buscar direcionamento espiritual à luz da Sagrada Escritura, dos Padres da Igreja e do Catecismo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#23201b;
+    --ink-soft:#4a4439;
+    --paper:#f4efe4;
+    --paper-deep:#ebe3d2;
+    --accent:#7c2230;        /* vinho litúrgico */
+    --gold:#a8842c;
+    --rule:#d6ccb6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'EB Garamond',Georgia,serif;
+    font-size:19px;
+    line-height:1.66;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(168,132,44,.05), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(124,34,48,.05), transparent 45%);
+    background-attachment:fixed;
+  }
+  /* grão sutil de papel */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  .wrap{
+    max-width:680px;margin:0 auto;padding:72px 28px 96px;
+    position:relative;z-index:2;
+  }
+  /* reveal */
+  .r{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}
+  .d4{animation-delay:.46s}.d5{animation-delay:.60s}
+
+  header{text-align:center;margin-bottom:64px}
+  .kicker{
+    font-family:'EB Garamond',serif;font-style:italic;color:var(--accent);
+    letter-spacing:.04em;font-size:.95rem;margin-bottom:18px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(2.5rem,9vw,3.9rem);line-height:1.04;
+    letter-spacing:-.015em;
+  }
+  .cross{display:block;color:var(--gold);font-size:1.4rem;margin:26px auto 0;width:fit-content}
+  .lede{
+    font-size:1.18rem;color:var(--ink-soft);margin-top:30px;
+    max-width:54ch;margin-left:auto;margin-right:auto;
+  }
+
+  h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:1.7rem;
+    letter-spacing:-.01em;margin:56px 0 16px;line-height:1.15;
+  }
+  h2 .num{color:var(--gold);font-size:1.05rem;display:block;font-style:italic;margin-bottom:4px;font-family:'EB Garamond',serif}
+  p{margin-bottom:18px;color:var(--ink-soft)}
+  p strong{color:var(--ink);font-weight:600}
+  .chain{color:var(--accent);font-weight:600;font-style:italic}
+
+  .rule{height:1px;background:var(--rule);border:0;margin:56px 0;position:relative}
+  .rule::after{content:"·";position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);
+    background:var(--paper);padding:0 14px;color:var(--gold);font-size:1.5rem}
+
+  .caveat{
+    border-left:3px solid var(--accent);padding:6px 0 6px 22px;margin:28px 0;
+    font-style:italic;color:var(--ink);
+  }
+
+  /* bloco do prompt */
+  .prompt-card{
+    background:var(--paper-deep);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:30px 26px 26px;
+    margin-top:22px;
+    box-shadow:0 18px 40px -28px rgba(35,32,27,.4);
+  }
+  .prompt-head{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:18px;gap:14px;flex-wrap:wrap;
+  }
+  .prompt-label{font-family:'Fraunces',serif;font-size:1.05rem;color:var(--ink)}
+  .copy-btn{
+    font-family:'EB Garamond',serif;font-size:.92rem;letter-spacing:.02em;
+    background:var(--accent);color:#f4efe4;border:0;border-radius:4px;
+    padding:9px 18px;cursor:pointer;transition:.25s;white-space:nowrap;
+  }
+  .copy-btn:hover{background:#5e1825}
+  .copy-btn.done{background:var(--gold)}
+  .prompt-body{
+    font-size:1.02rem;line-height:1.62;color:var(--ink);white-space:pre-wrap;
+  }
+  .prompt-body .fill{color:var(--accent);font-style:italic}
+  .prompt-body ol{margin:14px 0 4px;padding-left:1.3em}
+  .prompt-body li{margin-bottom:9px}
+
+  .mini{font-size:.96rem;color:var(--ink-soft);margin-top:14px;font-style:italic}
+
+  footer{margin-top:80px;text-align:center;color:var(--ink-soft);font-size:.95rem}
+  footer .cross{margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker r d1">um método de discernimento</p>
+    <h1 class="r d1">Método da<br>Rima Espiritual</h1>
+    <span class="cross r d2">✝</span>
+    <p class="lede r d2">Como buscar direcionamento para o que você vive — à luz da Sagrada Escritura, dos Padres da Igreja e do Catecismo — sem cair em autoajuda nem em respostas prontas.</p>
+  </header>
+
+  <section class="r d3">
+    <p>A ideia é simples: toda fase difícil da nossa vida <strong>"rima"</strong> com alguma situação das Escrituras. Não é igual — é análoga. Encontrar essa rima, entender o que o personagem fez, <em>como</em> a graça o transformou, e onde o paralelo <em>não</em> se aplica, dá uma direção que nenhum conselho genérico dá.</p>
+
+    <p class="caveat">Antes de tudo, a verdade que sustenta este método: não é a ferramenta que transforma. Ela apenas limpa a janela para que a Palavra e os Padres façam o trabalho. O bom pedido é a disposição de receber, bem formulada em palavras. A luz é de Deus.</p>
+  </section>
+
+  <hr class="rule r d3">
+
+  <section class="r d3">
+    <h2>O prompt completo</h2>
+    <p>Cole em qualquer assistente de IA. Os trechos <span class="chain">em destaque</span> são o que você preenche com a sua história.</p>
+
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-label">Copie e preencha</span>
+        <button class="copy-btn" id="copyFull">Copiar prompt</button>
+      </div>
+      <div class="prompt-body" id="fullText">Quero direcionamento espiritual, não solução prática, motivacional ou de autoajuda. Não me dê passos operacionais nem técnicas mundanas — se algo assim aparecer, descarte. O eixo da resposta deve ser espiritual e formativo.
+
+Minha situação é a seguinte:
+<span class="fill">[descreva o que você está vivendo: os fatos, as circunstâncias, o que está pesando]</span>
+
+Dentro disso, o NÚCLEO do que me aflige é:
+<span class="fill">[a ferida, o medo ou a questão de identidade por trás dos fatos — o coração do pedido, não as circunstâncias externas]</span>
+
+E estas são CIRCUNSTÂNCIAS ao redor, não o centro:
+<span class="fill">[pressões externas, situação material, contexto — importante, mas não é o foco]</span>
+
+Sobre mim, para você entender quem pergunta:
+<span class="fill">[sua fé, sua história, suas feridas, seu estado de vida]</span>
+
+Com base nisso, peço que você:
+<ol><li>Encontre qual situação ou personagem bíblico RIMA com a minha — analogia estrutural, não receita pronta. Explique o contexto da passagem e por que ela se conecta comigo.</li>
+<li>Diga também, com honestidade, ONDE O PARALELO NÃO SE APLICA — onde forçar o encaixe seria falso. Se houver passagem secundária que rime melhor com algum aspecto, aponte.</li>
+<li>Mostre o que o personagem fez, como fez e o que entendeu — e qual foi o MECANISMO ESPIRITUAL da transformação, não só a lição moral.</li>
+<li>Fundamente tudo na cadeia: Sagrada Escritura → Padres da Igreja → Doutores da Igreja → Catecismo (CIC), conectando explicitamente as fontes patrísticas e os Doutores com os artigos do CIC.</li>
+<li>Me diga COMO essa transformação se opera em mim — por onde a graça age, o que precisa ser purificado ou solto, e qual é o meu papel (consentimento) versus o que é dom.</li></ol>
+Seja direto e honesto. Se eu estiver enquadrando meu próprio problema de forma errada, corrija a premissa antes de responder. Prefiro a verdade que reordena ao conforto que confirma.</div>
+    </div>
+    <p class="mini">A versão curta, para quando o espaço é pouco, está logo abaixo.</p>
+  </section>
+
+  <hr class="rule r d4">
+
+  <section class="r d4">
+    <h2>Versão curta</h2>
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-label">Para mensagens curtas</span>
+        <button class="copy-btn" id="copyShort">Copiar versão curta</button>
+      </div>
+      <div class="prompt-body" id="shortText">Quero direcionamento espiritual, não solução prática. Minha situação: <span class="fill">[o que está vivendo]</span>. O que mais me aflige no fundo é <span class="fill">[a ferida ou medo real por trás dos fatos]</span>. Sobre mim: <span class="fill">[sua fé, história, estado de vida]</span>. Encontre qual personagem ou situação bíblica RIMA com a minha (analogia, não receita), diga ONDE O PARALELO NÃO SE APLICA, mostre o que ele fez e qual foi o mecanismo espiritual da transformação. Fundamente em Escritura → Padres → Doutores → CIC. Me diga como essa transformação se opera em mim — onde a graça age e qual é meu papel. Se eu estiver enquadrando meu problema de forma errada, corrija antes de responder.</div>
+    </div>
+  </section>
+
+  <hr class="rule r d5">
+
+  <section class="r d5">
+    <h2><span class="num">o passo mais difícil</span>Como achar o seu núcleo</h2>
+    <p>O método só funciona se o campo do <strong>núcleo</strong> for preenchido com verdade — e essa é a parte que mais escapa. Muita gente escreve <em>"estou sem dinheiro"</em> no núcleo, quando o núcleo de verdade é <em>"tenho medo de fracassar como meu pai fracassou."</em></p>
+    <p>A circunstância é barulhenta; o núcleo é silencioso. Pergunte-se: <strong>se o problema material se resolvesse amanhã, o que ainda doeria?</strong> O que sobra depois de tirar os fatos externos — esse é o seu núcleo. É ali que a graça precisa chegar.</p>
+  </section>
+
+  <footer class="r d5">
+    <p>Que sirva a quem busca a verdade que reordena,<br>e não o conforto que confirma.</p>
+    <span class="cross">✝</span>
+  </footer>
+
+</div>
+
+<script>
+  function bind(btnId, srcId, original){
+    const btn=document.getElementById(btnId);
+    const src=document.getElementById(srcId);
+    btn.addEventListener('click',async()=>{
+      // pega o texto puro, sem a marcação visual
+      const text=src.innerText;
+      try{
+        await navigator.clipboard.writeText(text);
+      }catch(e){
+        const r=document.createRange();r.selectNodeContents(src);
+        const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+        try{document.execCommand('copy');}catch(_){}
+        s.removeAllRanges();
+      }
+      btn.textContent='Copiado ✓';btn.classList.add('done');
+      setTimeout(()=>{btn.textContent=original;btn.classList.remove('done')},2000);
+    });
+  }
+  bind('copyFull','fullText','Copiar prompt');
+  bind('copyShort','shortText','Copiar versão curta');
+</script>
+</body>
+</html>
